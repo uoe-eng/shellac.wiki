@@ -4,9 +4,9 @@ TIP: As with `cmd` you can override many of the public instance variables such a
 
 Begin by importing the module:
 
-`` python
+```python
 import shellac
-``
+```
 
 This will give you access to the main `shellac.Shellac` class, which you will need to override with your own class, as well as some helper functions.
 
@@ -18,7 +18,7 @@ Callable commands will be passed `args` which contains all text following them o
 
 For example, we want a program with 2 top-level commands, `user` and `exit`.  `user` will hold sub-commands, so is a `class`,  while `exit` will be run and so is a `method`:
 
-`` python
+```python
 import shellac
 import sys
 
@@ -39,7 +39,7 @@ if __name__ == "__main__":
         myShellac().onecmd(' '.join(sys.argv[1:]))
     else:
         myShellac().cmdloop()
-``
+```
 
 You should see tab-completion working when you run this command.  Additionally, the +do_exit+ function is mapped to `do_EOF`, so ctrl-D will also cause the program to exit.
 
@@ -51,7 +51,7 @@ The extra code examining `sys.argv` will look for any arguments passed to the sc
 
 Now we want to add some sub-commands to our do_user class:
 
-`` python
+```python
 class myShellac(shellac.Shellac):
 
     class do_user():
@@ -63,14 +63,14 @@ class myShellac(shellac.Shellac):
 
     class do_group():
         pass
-``
+```
 
 Now run it:
 
-``
+```
 (Cmd) user add foo
 Added user foo
-``
+```
 
 ## Extended Completions
 
@@ -78,10 +78,10 @@ Up until now, completion has simply shown a list of all sub-commands (nested cla
 
 In this example, for the `remove` function, we want to tab-complete from the list of existing users in our imaginary user database.  Let us assume that we have a function called `list_users` which will query our database and return a list of user accounts (for now we will simply return a static list):
 
-`` python
+```python
 def list_users(token):
     return [x + ' ' for x in ['alice', 'bob', clive'] if x.startswith(token)]
-``
+```
 
 We'll put this at the top of our example code, but it could of course be imported from another module.
 
@@ -89,14 +89,14 @@ It is up to your function to return an appropriate list, carrying out any filter
 
 However for other cases, `shellac` offers a function `complete_list`.  This provides some quick short-hand to wrap a list and handle tab-completion:
 
-`` python
+```python
 def list_users(token):
     return shellac.complete_list(['alice', 'bob', 'clive'], token)
-``
+```
 
 `shellac` offers a `@completer` decorator to specify external function(s) which should be called to complete for a particular part of the hierarchy.  You can specify as many of these as you like, and the lists returned by each function called will be joined together before being presented as complete options.
 
-`` python
+```python
 
 class do_user():
     ...
@@ -104,16 +104,16 @@ class do_user():
     @shellac.completer(list_users)
     do_remove(self, args):
         print("Removed user " + args)
-``
+```
 
 Whichever method of completion you choose, if we run it we can see it completing from the list_users function:
 
-`` python
+```
 (Cmd) user remove <Tab>
 alice bob clive
 
 (Cmd) user remove a<Tab>
 (Cmd) user remove alice
-``
+```
 
 It is important to note that although you are handed back a list of completions, you can opt to type any text, and this will be used as commands or arguments, which may or may not be valid.
