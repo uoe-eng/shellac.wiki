@@ -1,7 +1,8 @@
-Welcome to the shellac wiki!
+Shellac
+-------
 
-Introduction
-------------
+[[Introduction|introduction]]
 
 [[Using Shellac|usage]]
+
 [[Technical Docs|techdocs]]
