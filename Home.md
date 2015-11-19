@@ -1,8 +1,8 @@
 Shellac
 -------
 
-[[Introduction|introduction]]
+[[Introduction|Introduction]]
 
-[[Using Shellac|usage]]
+[[Using Shellac|Using-Shellac]]
 
-[[Technical Docs|techdocs]]
+[[Technical Docs|Technical-Docs]]
