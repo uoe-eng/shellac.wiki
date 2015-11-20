@@ -1,4 +1,4 @@
-TIP: As with `cmd` you can override many of the public instance variables such as `prompt`, `intro` etc.  You probably also want to consider overriding the `emptyline` method.  See [[cmd|http://docs.python.org/2/library/cmd.html#cmd.Cmd.prompt]] for examples.
+TIP: If you want to play around with `shellac`, there is an example app (which pretends to manipulate users & groups) in the test suite: `src/shellac/tests/__init__.py`
 
 ## Simple Commands
 
