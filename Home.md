@@ -5,4 +5,4 @@ Shellac
 
 [[Using Shellac|Using-Shellac]]
 
-[[Technical Docs|Technical-Docs]]
+[API Documentation](http://shellac.readthedocs.org)
